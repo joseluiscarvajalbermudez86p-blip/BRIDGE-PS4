@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 BRIDGE</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><h1>PS4 <span>BRIDGE</span></h1><p>YOUR CONSOLE, CONNECTED.</p></header>
+<main>
+<form id="pair" class="card" hidden>
+  <h2>Emparejar</h2>
+  <p>Escribe el PIN que aparece en el televisor.</p>
+  <input id="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+  <button>Conectar</button>
+  <p id="msg" role="alert"></p>
+</form>
+<div id="panel" hidden>
+  <p id="state" role="status"></p>
+  <section class="grid" id="stats"></section>
+  <section class="card"><h2>Carpetas accesibles</h2><ul id="folders"></ul><button id="probe">Comprobar</button></section>
+  <section class="card"><h2>Actividad</h2><ul id="log"></ul></section>
+  <button id="logout" class="alt">Cerrar sesión</button>
+</div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
