@@ -18,10 +18,37 @@
 </form>
 <div id="panel" hidden>
   <p id="state" role="status"></p>
+  <nav>
+    <button data-tab="home">Inicio</button><button data-tab="files">Archivos</button><button data-tab="pkg">PKG</button><button data-tab="media">Galería</button><button data-tab="net">Red</button>
+  </nav>
+  <div id="tab-home">
   <section class="grid" id="stats"></section>
   <section class="card"><h2>Carpetas accesibles</h2><ul id="folders"></ul><button id="probe">Comprobar</button></section>
   <section class="card"><h2>Actividad</h2><ul id="log"></ul></section>
   <button id="logout" class="alt">Cerrar sesión</button>
+  </div>
+  <div id="tab-files" hidden>
+    <section class="card">
+      <select id="root" aria-label="Carpeta principal"></select>
+      <p id="path"></p>
+      <div class="row"><button id="up" class="alt">Subir nivel</button><button id="newdir" class="alt">Nueva carpeta</button></div>
+      <div class="row"><input type="search" id="q" placeholder="Buscar aquí"><select id="sort" aria-label="Ordenar"><option value="name">Nombre</option><option value="size">Tamaño</option><option value="time">Fecha</option></select></div>
+      <p id="total"></p>
+      <p id="clip" hidden></p>
+      <ul id="list"></ul>
+    </section>
+    <section class="card" id="uploadbox"><h2>Enviar a esta carpeta</h2><input type="file" id="upload" multiple><ul id="queue"></ul></section>
+    <section class="card"><h2>Copias en la PS4</h2><ul id="jobs"></ul></section>
+  </div>
+  <div id="tab-pkg" hidden>
+    <section class="card"><h2>Paquetes en la carpeta actual y sus subcarpetas</h2><p>La instalación se hace desde la consola con Package Installer.</p><ul id="pkgs"></ul></section>
+  </div>
+  <div id="tab-media" hidden>
+    <section class="card"><h2>Imágenes de la carpeta actual y sus subcarpetas</h2><div id="gallery"></div></section>
+  </div>
+  <div id="tab-net" hidden>
+    <section class="card"><h2>Red local</h2><ul id="netinfo"></ul><button id="test">Medir latencia y velocidad</button><ul id="results"></ul></section>
+  </div>
 </div>
 </main>
 <script src="/app.js"></script>

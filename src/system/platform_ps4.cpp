@@ -1,6 +1,7 @@
 #include "../core/platform.h"
 #include <fcntl.h>
 #include <unistd.h>
+#include <string.h>
 #include <orbis/libkernel.h>
 #include <orbis/NetCtl.h>
 
@@ -48,4 +49,47 @@ std::vector<ProbeResult> platProbe() {
         out.push_back({p, ok});
     }
     return out;
+}
+
+std::vector<Root> platRoots() {
+    return {{"/data", true}, {"/mnt/usb0", true}, {"/mnt/usb1", true}, {"/user/av_contents", false}};
+}
+
+// Formato de directorio de FreeBSD: fileno(4) reclen(2) tipo(1) largo(1) nombre
+bool platList(const std::string &dir, std::vector<std::string> &names, size_t max) {
+    int fd = open(dir.c_str(), O_RDONLY);
+    if (fd < 0) return false;
+    static char buf[65536];                      // solo lo usa el hilo de red
+    int n;
+    while ((n = sceKernelGetdents(fd, buf, sizeof(buf))) > 0 && names.size() < max) {
+        for (int pos = 0; pos + 8 <= n && names.size() < max;) {
+            uint32_t fileno;
+            uint16_t reclen;
+            memcpy(&fileno, buf + pos, 4);
+            memcpy(&reclen, buf + pos + 4, 2);
+            uint8_t len = (uint8_t)buf[pos + 7];
+            if (reclen < 8 || pos + reclen > n || 8 + len > reclen) break;
+            std::string name(buf + pos + 8, len);
+            if (fileno && name != "." && name != "..") names.push_back(name);
+            pos += reclen;
+        }
+    }
+    close(fd);
+    return n >= 0;
+}
+
+NetDetails platNet() {
+    NetDetails d = {"", "", "", -1, false};
+    platIp();                                    // asegura sceNetCtlInit
+    OrbisNetCtlInfo i;
+    auto get = [&](int code) { memset(&i, 0, sizeof(i)); return sceNetCtlGetInfo(code, &i) >= 0; };
+    if (get(ORBIS_NET_CTL_INFO_NETMASK)) d.mask.assign(i.netmask, strnlen(i.netmask, sizeof(i.netmask)));
+    if (get(ORBIS_NET_CTL_INFO_DEFAULT_ROUTE))
+        d.gateway.assign(i.default_route, strnlen(i.default_route, sizeof(i.default_route)));
+    d.wifi = get(ORBIS_NET_CTL_INFO_DEVICE) && i.device == 1;   // 0 cable, 1 wifi
+    if (d.wifi) {
+        if (get(ORBIS_NET_CTL_INFO_SSID)) d.ssid.assign(i.ssid, strnlen(i.ssid, sizeof(i.ssid)));
+        if (get(ORBIS_NET_CTL_INFO_RSSI_PERCENTAGE)) d.signal = i.rssi_percentage;
+    }
+    return d;
 }

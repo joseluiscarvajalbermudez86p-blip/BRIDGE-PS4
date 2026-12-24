@@ -28,13 +28,15 @@
     src/core      registro y contrato con la plataforma
     src/security  PIN y sesiones
     src/network   HTTP y rutas de la API
+    src/filesystem  acceso limitado a archivos y cola de copias
+    src/pkg       lectura de datos de PKG
     src/system    implementación PS4
     src/ui        pantalla del televisor
     web/          panel
     tests/        plataforma simulada y pruebas en PC
 
 Dos hilos: el principal (pantalla y mando) y el de red (`poll`, único que toca sockets). Solo C++, sin librerías externas.
-Se añadirán `filesystem/`, `pkg/` y `media/` cuando tengan código. OpenGL ES se descarta por ahora: el dibujo por software basta.
+OpenGL ES se descarta por ahora: el dibujo por software basta.
 
 Seguridad: solo IPs privadas, comprobación de `Host`, PIN de un solo uso con bloqueo, token en cabecera (sin cookies), límites de tamaño, tiempo y conexiones, archivos web en lista fija.
 
@@ -43,7 +45,7 @@ Seguridad: solo IPs privadas, comprobación de `Host`, PIN de un solo uso con bl
 2. `/dev/urandom` o NetCtl no responden en la consola: la app lo muestra en pantalla.
 3. El sistema puede cerrar o suspender la app al salir de ella: las transferencias requieren tenerla abierta.
 4. HTTP sin TLS: quien espíe la red podría ver el token.
-5. La subida desde el navegador exige otro lector HTTP por bloques (hoy el cuerpo máximo es 1 KB).
+5. Operaciones con carpetas enormes frenan por un momento el hilo de red (topes: 2000 entradas, 5000 en búsquedas).
 
 ## F. MVP (v0.1)
 Pantalla nativa + servidor + emparejamiento + estado + prueba de carpetas.

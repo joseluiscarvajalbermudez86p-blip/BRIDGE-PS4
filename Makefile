@@ -1,5 +1,5 @@
 TITLE      := PS4 BRIDGE
-VERSION    := 0.10
+VERSION    := 0.50
 TITLE_ID   := PSBR00001
 CONTENT_ID := IV0000-PSBR00001_00-PS4BRIDGE0000000
 
@@ -18,7 +18,8 @@ SFO        := $(BIN)/PkgTool.Core sfo_setentry sce_sys/param.sfo
 all: $(CONTENT_ID).pkg
 
 SOURCES := src/main.cpp src/core/log.cpp src/security/auth.cpp src/network/http.cpp \
-           src/network/server.cpp src/system/platform_ps4.cpp src/ui/screen.cpp
+           src/network/server.cpp src/system/platform_ps4.cpp src/ui/screen.cpp \
+           src/filesystem/files.cpp src/pkg/pkg.cpp
 OBJECTS := $(SOURCES:src/%.cpp=build/%.o)
 HEADERS := $(wildcard src/*/*.h)
 
@@ -59,7 +60,7 @@ $(CONTENT_ID).pkg: pkg.gp4
 
 # Pruebas en PC (no necesitan el kit de PS4)
 HOST_SRC := tests/host_server.cpp tests/platform_host.cpp src/core/log.cpp src/security/auth.cpp \
-            src/network/http.cpp src/network/server.cpp
+            src/network/http.cpp src/network/server.cpp src/filesystem/files.cpp src/pkg/pkg.cpp
 test:
 	mkdir -p build
 	g++ -std=c++17 -Wall -Wextra -pthread -o build/host_server $(HOST_SRC)

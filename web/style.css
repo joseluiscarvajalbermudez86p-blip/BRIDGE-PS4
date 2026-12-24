@@ -14,3 +14,12 @@ input{background:var(--bg);color:var(--text);text-align:center;font-size:28px;le
 button{background:var(--blue);color:#fff;cursor:pointer}button.alt{background:transparent}
 ul{list-style:none;padding:0}li{padding:4px 0;border-bottom:1px solid #ffffff14;overflow-wrap:anywhere}
 #state{color:var(--cyan)}#state.off,#msg{color:var(--bad)}
+nav{display:flex;gap:4px;margin-bottom:12px}nav button{padding:8px 2px;font-size:14px;background:var(--card)}nav button.on{background:var(--blue)}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0;margin:0}
+select,input[type=search],input[type=file]{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--text);letter-spacing:normal;text-align:left}
+input[type=search]{font-size:16px}
+li button{width:auto;padding:4px 10px;font-size:13px;margin:4px 4px 0 0}
+li small{color:var(--dim);display:block}li .name{cursor:pointer}
+progress{width:100%}
+#gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+#gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;cursor:pointer}
